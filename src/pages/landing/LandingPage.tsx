@@ -6,6 +6,7 @@ import { getEventsCatalog } from '../../services/eventsCatalog'
 import type { EventPreview } from '../../types/dashboard'
 import { LandingHeader } from './components/LandingHeader'
 import { PublicOfferModal } from './components/PublicOfferModal'
+import { PrivacyPolicyModal } from './components/PrivacyPolicyModal'
 import { OrganizerContactModal } from './components/OrganizerContactModal'
 import './landing.css'
 
@@ -200,6 +201,7 @@ type DisplayEvent = {
 export function LandingPage() {
   const [videoModalOpen, setVideoModalOpen] = useState(false)
   const [ofertaModalOpen, setOfertaModalOpen] = useState(false)
+  const [privacyModalOpen, setPrivacyModalOpen] = useState(false)
   const [contactModalOpen, setContactModalOpen] = useState(false)
 
   const { data: catalogEvents = [] } = useQuery<EventPreview[]>({
@@ -451,7 +453,7 @@ export function LandingPage() {
                 Пространство, где можно находить события и партнёров, записываться на занятия, оплачивать участие и планировать свой танцевальный сезон.
               </p>
               <div className="mission-badge">
-                <span className="mission-badge-icon">✦</span>
+                {/* <span className="mission-badge-icon">✦</span> */}
                 <span>Создано танцорами для танцоров · Мы глубоко понимаем потребности и возможности индустрии</span>
               </div>
             </div>
@@ -805,13 +807,13 @@ export function LandingPage() {
                   Единая экосистема спортивно-бальных танцев. События, регистрация, билеты и развитие карьеры.
                 </p>
                 <div className="footer-contacts-list">
-                  {/* <a href="mailto:di@tocloud.kz" className="footer-contact-item">
+                  <a href="mailto:info@tobpm.kz" className="footer-contact-item">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                       <polyline points="22,6 12,13 2,6" />
                     </svg>
-                    <span>di@tocloud.kz</span> 
-                  </a> */}
+                    <span>info@tobpm.kz</span> 
+                  </a>
                   <span className="footer-contact-item text-muted">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
@@ -865,6 +867,13 @@ export function LandingPage() {
                 >
                   Пользовательское соглашение
                 </button>
+                <button
+                  type="button"
+                  className="footer-link-btn"
+                  onClick={() => setPrivacyModalOpen(true)}
+                >
+                  Политика конфиденциальности
+                </button>
                 <a
                   href={`${baseUrl}public-offer.pdf`}
                   download="Публичная_оферта_BPM_Technologies.pdf"
@@ -874,6 +883,21 @@ export function LandingPage() {
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}
                 >
                   <span>Скачать оферту (PDF)</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                </a>
+                <a
+                  href={`${baseUrl}privacy-policy.docx`}
+                  download="Политика_конфиденциальности_BPM_Technologies.docx"
+                  className="footer-link-btn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+                >
+                  <span>Скачать политику (DOCX)</span>
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                     <polyline points="7 10 12 15 17 10" />
@@ -938,6 +962,12 @@ export function LandingPage() {
       <PublicOfferModal
         isOpen={ofertaModalOpen}
         onClose={() => setOfertaModalOpen(false)}
+      />
+
+      {/* Privacy Policy Legal Modal */}
+      <PrivacyPolicyModal
+        isOpen={privacyModalOpen}
+        onClose={() => setPrivacyModalOpen(false)}
       />
 
       {/* Organizer Partnership / Contact Modal */}

@@ -143,7 +143,7 @@ export function OrganizerContactModal({ isOpen, onClose }: OrganizerContactModal
 
               <div className="contact-direct-info">
                 <span>Прямая связь с куратором: </span>
-                <a href="mailto:di@tocloud.kz" className="contact-link">di@tocloud.kz</a>
+                <a href="mailto:info@tobpm.kz" className="contact-link">info@tobpm.kz</a>
               </div>
 
               <div className="contact-form-actions">
