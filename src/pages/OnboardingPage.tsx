@@ -216,29 +216,7 @@ export function OnboardingPage() {
     setApiError(null)
 
     const errors: Record<string, string> = {}
-    if (role === 'athlete') {
-      if (dancerCard.clubs.length === 0) {
-        errors.clubs = 'Выберите танцевальный клуб из реестра'
-      }
-      if (dancerCard.directions.length === 0) {
-        errors.directions = 'Выберите хотя бы одно танцевальное направление'
-      }
-      if (!dancerCard.standardClass) {
-        errors.standardClass = 'Выберите класс европейской программы (или «Не танцую»)'
-      }
-      if (!dancerCard.latinClass) {
-        errors.latinClass = 'Выберите класс латиноамериканской программы (или «Не танцую»)'
-      }
-      if (!dancerCard.internationalCompetitions) {
-        errors.internationalCompetitions = 'Укажите опыт участия в международных соревнованиях'
-      }
-      if (dancerCard.trainingActivities.length === 0) {
-        errors.trainingActivities = 'Выберите хотя бы один вариант дополнительного обучения'
-      }
-      if (!dancerCard.trainingFrequency) {
-        errors.trainingFrequency = 'Укажите частоту дополнительного обучения'
-      }
-    } else if (role === 'trainer') {
+    if (role === 'trainer') {
       if (!publicName.trim()) {
         errors.publicName = 'Укажите публичное имя тренера'
       }
@@ -273,12 +251,12 @@ export function OnboardingPage() {
                 directions: dancerCard.directions,
                 federation: dancerCard.federation || null,
                 clubs: dancerCard.clubs,
-                standard_class: dancerCard.standardClass,
-                latin_class: dancerCard.latinClass,
+                standard_class: dancerCard.standardClass || null,
+                latin_class: dancerCard.latinClass || null,
                 dances_count: dancerCard.dancesCount,
-                international_competitions: dancerCard.internationalCompetitions,
+                international_competitions: dancerCard.internationalCompetitions || null,
                 training_activities: dancerCard.trainingActivities,
-                training_frequency: dancerCard.trainingFrequency,
+                training_frequency: dancerCard.trainingFrequency || null,
                 achievements: dancerCard.achievements,
                 gallery_photos: dancerCard.galleryPhotos,
                 videos: dancerCard.videos,

@@ -277,7 +277,7 @@ export function DancerCardFields({
         {/* Танцевальный клуб (из реестра) */}
         {showClubsSelector && (
           <div>
-            <span className="field-label">Танцевальный клуб (выбор из реестра) *</span>
+            <span className="field-label">Танцевальный клуб (выбор из реестра)</span>
             {clubsCatalog.length > 0 ? (
               <div className="chips-grid" style={{ marginTop: '6px' }}>
                 {clubsCatalog.map((cl) => {
@@ -345,7 +345,7 @@ export function DancerCardFields({
 
         {/* Танцевальные направления */}
         <div>
-          <span className="field-label">Танцевальные направления *</span>
+          <span className="field-label">Танцевальные направления</span>
           <div className="chips-grid" style={{ marginTop: '6px' }}>
             {effectiveDirections.map((dir) => {
               const active = value.directions.includes(dir.name)
@@ -368,13 +368,12 @@ export function DancerCardFields({
         {/* Класс танцевания: Европейская и Латиноамериканская программы */}
         <div className="form-row">
           <label htmlFor="standardClassSelect">
-            Класс — Европейская программа (Standard) *
+            Класс — Европейская программа (Standard)
             <select
               id="standardClassSelect"
               value={value.standardClass}
               onChange={(e) => updateField('standardClass', e.target.value)}
               disabled={disabled}
-              required
             >
               <option value="">Выберите класс…</option>
               {DANCER_CLASS_OPTIONS.map((cls) => (
@@ -389,13 +388,12 @@ export function DancerCardFields({
           </label>
 
           <label htmlFor="latinClassSelect">
-            Класс — Латиноамериканская программа (Latin) *
+            Класс — Латиноамериканская программа (Latin)
             <select
               id="latinClassSelect"
               value={value.latinClass}
               onChange={(e) => updateField('latinClass', e.target.value)}
               disabled={disabled}
-              required
             >
               <option value="">Выберите класс…</option>
               {DANCER_CLASS_OPTIONS.map((cls) => (
@@ -421,7 +419,7 @@ export function DancerCardFields({
             }}
           >
             <span className="field-label" style={{ margin: 0 }}>
-              Количество танцев *
+              Количество танцев
             </span>
             <span
               style={{
@@ -471,7 +469,7 @@ export function DancerCardFields({
 
         {/* Участие в международных соревнованиях */}
         <div>
-          <span className="field-label">Участие в международных соревнованиях *</span>
+          <span className="field-label">Участие в международных соревнованиях</span>
           <div style={{ display: 'flex', gap: '12px', marginTop: '6px' }}>
             {(['Да', 'Нет'] as const).map((opt) => {
               const active = value.internationalCompetitions === opt
@@ -517,7 +515,7 @@ export function DancerCardFields({
         </div>
 
         <div>
-          <span className="field-label">Форматы обучения (можно отметить несколько) *</span>
+          <span className="field-label">Форматы обучения (можно отметить несколько)</span>
           <div
             style={{
               display: 'flex',
@@ -563,7 +561,7 @@ export function DancerCardFields({
         </div>
 
         <div>
-          <span className="field-label">Частота дополнительного обучения *</span>
+          <span className="field-label">Частота дополнительного обучения</span>
           <div className="chips-grid" style={{ marginTop: '6px' }}>
             {TRAINING_FREQUENCY_OPTIONS.map((freq) => {
               const active = value.trainingFrequency === freq
