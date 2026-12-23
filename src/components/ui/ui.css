@@ -1,0 +1,162 @@
+/* ==========================================================================
+   UNIFIED DESIGN SYSTEM (OBSIDIAN VELVET & CHAMPAGNE GOLD)
+   Shared across /login, /register, /onboarding, and / (LandingPage)
+   ========================================================================== */
+
+.ods-surface-card {
+  position: relative;
+  border: 1px solid var(--border-default, rgba(212, 175, 140, 0.16));
+  border-radius: var(--radius-xl, 24px);
+  background: linear-gradient(145deg, rgba(27, 24, 28, 0.95) 0%, rgba(16, 14, 17, 0.98) 100%);
+  box-shadow: var(--shadow-card-tactile);
+  overflow: hidden;
+}
+
+/* Brushed champagne-gold top-edge specular highlight */
+.ods-surface-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(245, 225, 200, 0.32) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.ods-surface-card--interactive {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ods-surface-card--interactive:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong, rgba(212, 175, 140, 0.42));
+  box-shadow:
+    inset 0px 1px 0px 0px rgba(255, 248, 238, 0.10),
+    0px 20px 48px 0px rgba(0, 0, 0, 0.65),
+    0px 0px 28px 0px rgba(212, 175, 140, 0.10);
+}
+
+.ods-eyebrow {
+  display: inline-block;
+  margin: 0;
+  color: var(--brand-accent, #D4AF8C);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.ods-gold-heading {
+  margin: 8px 0 10px;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  background: var(--brand-gold-heading);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ods-section-heading {
+  display: flex;
+  flex-direction: column;
+}
+
+.ods-section-heading--center {
+  align-items: center;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 720px;
+}
+
+.ods-lead {
+  margin: 0;
+  color: var(--text-secondary, #C4B9AC);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* Unified Button System matching /login */
+.ods-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-md, 14px);
+  font-family: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.ods-btn--sm {
+  padding: 8px 16px;
+  font-size: 13.5px;
+}
+
+.ods-btn--md {
+  padding: 13px 22px;
+  font-size: 15px;
+}
+
+.ods-btn--lg {
+  padding: 15px 28px;
+  font-size: 15.5px;
+}
+
+.ods-btn--full {
+  width: 100%;
+}
+
+.ods-btn--primary {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 248, 238, 0.28);
+  color: var(--text-on-gold, #16110C);
+  background: var(--brand-accent-gradient);
+  box-shadow: var(--shadow-btn-dark);
+}
+
+.ods-btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.32) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.ods-btn--primary:hover:not(:disabled)::before {
+  transform: translateX(120%);
+}
+
+.ods-btn--primary:hover:not(:disabled) {
+  background: var(--brand-accent-gradient-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-accent-glow);
+}
+
+.ods-btn--secondary {
+  border: 1px solid var(--border-default, rgba(212, 175, 140, 0.16));
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary, #F7F3EE);
+}
+
+.ods-btn--secondary:hover:not(:disabled) {
+  border-color: var(--border-strong, rgba(212, 175, 140, 0.38));
+  background: rgba(212, 175, 140, 0.10);
+  color: #fff;
+}
+
+.ods-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}

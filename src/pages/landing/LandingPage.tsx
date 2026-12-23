@@ -8,6 +8,19 @@ import { LandingHeader } from './components/LandingHeader'
 import { PublicOfferModal } from './components/PublicOfferModal'
 import { PrivacyPolicyModal } from './components/PrivacyPolicyModal'
 import { OrganizerContactModal } from './components/OrganizerContactModal'
+import { SurfaceCard } from '../../components/ui/SurfaceCard'
+import { SectionHeading } from '../../components/ui/SectionHeading'
+import { BrandButton } from '../../components/ui/BrandButton'
+import {
+  EventTrophyIcon,
+  RegistrationBibIcon,
+  TicketPassIcon,
+  PodiumRatingsIcon,
+  LiveStreamIcon,
+  DanceShopIcon,
+  DanceTrainingIcon,
+  CommunityGlobeIcon,
+} from '../../components/ui/ServiceIcons'
 import './landing.css'
 
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
@@ -288,8 +301,12 @@ export function LandingPage() {
 
           <div className="hero-container">
             <div className="hero-content">
-              <span className="hero-eyebrow">ГЛОБАЛЬНАЯ ПЛАТФОРМА DANCESPORT</span>
-              <h1 className="hero-title">Всё для танцевальных событий в одном месте</h1>
+              <SectionHeading
+                as="h1"
+                eyebrow="ГЛОБАЛЬНАЯ ПЛАТФОРМА DANCESPORT"
+                title="Всё для танцевальных событий в одном месте"
+                titleClassName="hero-title"
+              />
               <p className="hero-subtitle">
                 <span>Соревнования</span>
                 <span className="hero-subtitle-dot">·</span>
@@ -304,13 +321,13 @@ export function LandingPage() {
                 <span>Сообщество</span>
               </p>
               <div className="hero-actions">
-                <Link to={routes.events} className="hero-cta-primary">
+                <BrandButton to={routes.events} variant="primary" size="lg">
                   <span>Найти события</span>
                   <span aria-hidden="true">→</span>
-                </Link>
-                <button
-                  type="button"
-                  className="hero-cta-secondary"
+                </BrandButton>
+                <BrandButton
+                  variant="secondary"
+                  size="lg"
                   onClick={() => setVideoModalOpen(true)}
                   aria-label="Смотреть презентационное видео"
                 >
@@ -318,7 +335,7 @@ export function LandingPage() {
                     <polygon points="5 3 19 12 5 21 5 3" />
                   </svg>
                   <span>Смотреть видео</span>
-                </button>
+                </BrandButton>
               </div>
             </div>
           </div>
@@ -329,12 +346,7 @@ export function LandingPage() {
           <section className="services-strip" aria-label="Сервисы экосистемы">
             <Link to={routes.events} className="service-cell">
               <div className="service-icon-wrap">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                  <line x1="16" y1="2" x2="16" y2="6" />
-                  <line x1="8" y1="2" x2="8" y2="6" />
-                  <line x1="3" y1="10" x2="21" y2="10" />
-                </svg>
+                <EventTrophyIcon width={22} height={22} />
               </div>
               <span className="service-title">События</span>
               <span className="service-desc">по всему миру</span>
@@ -346,12 +358,7 @@ export function LandingPage() {
               onClick={(e) => handleAnchorClick(e, 'services')}
             >
               <div className="service-icon-wrap">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
+                <RegistrationBibIcon width={22} height={22} />
               </div>
               <span className="service-title">Регистрация</span>
               <span className="service-desc">участников</span>
@@ -363,11 +370,7 @@ export function LandingPage() {
               onClick={(e) => handleAnchorClick(e, 'services')}
             >
               <div className="service-icon-wrap">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <rect x="2" y="6" width="20" height="12" rx="2" />
-                  <circle cx="12" cy="12" r="2" />
-                  <path d="M6 12h.01M18 12h.01" />
-                </svg>
+                <TicketPassIcon width={22} height={22} />
               </div>
               <span className="service-title">Билеты</span>
               <span className="service-desc">для зрителей</span>
@@ -375,11 +378,7 @@ export function LandingPage() {
 
             <Link to={routes.events} className="service-cell">
               <div className="service-icon-wrap">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <line x1="18" y1="20" x2="18" y2="10" />
-                  <line x1="12" y1="20" x2="12" y2="4" />
-                  <line x1="6" y1="20" x2="6" y2="14" />
-                </svg>
+                <PodiumRatingsIcon width={22} height={22} />
               </div>
               <span className="service-title">Рейтинги</span>
               <span className="service-desc">и результаты</span>
@@ -387,10 +386,7 @@ export function LandingPage() {
 
             <button type="button" className="service-cell" onClick={() => setVideoModalOpen(true)}>
               <div className="service-icon-wrap">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <circle cx="12" cy="12" r="10" />
-                  <polygon points="10 8 16 12 10 16 10 8" />
-                </svg>
+                <LiveStreamIcon width={22} height={22} />
               </div>
               <span className="service-title">Онлайн-трансляции</span>
               <span className="service-desc">и архив видео</span>
@@ -402,11 +398,7 @@ export function LandingPage() {
               onClick={(e) => handleAnchorClick(e, 'services')}
             >
               <div className="service-icon-wrap">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <path d="M16 10a4 4 0 0 1-8 0" />
-                </svg>
+                <DanceShopIcon width={22} height={22} />
               </div>
               <span className="service-title">Магазин</span>
               <span className="service-desc">для танцоров</span>
@@ -414,10 +406,7 @@ export function LandingPage() {
 
             <Link to={routes.trainers} className="service-cell">
               <div className="service-icon-wrap">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                  <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                </svg>
+                <DanceTrainingIcon width={22} height={22} />
               </div>
               <span className="service-title">Обучение</span>
               <span className="service-desc">и развитие</span>
@@ -429,12 +418,7 @@ export function LandingPage() {
               onClick={(e) => handleAnchorClick(e, 'community')}
             >
               <div className="service-icon-wrap">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                  <circle cx="12" cy="7" r="4" />
-                  <path d="M5.5 21a8.5 8.5 0 0 1 13 0" />
-                  <circle cx="19" cy="11" r="3" />
-                  <circle cx="5" cy="11" r="3" />
-                </svg>
+                <CommunityGlobeIcon width={22} height={22} />
               </div>
               <span className="service-title">Сообщество</span>
               <span className="service-desc">Dancesport</span>
@@ -505,21 +489,22 @@ export function LandingPage() {
         {/* 5. SECTION: The Problem («Как было устроено до этого») */}
         <section className="landing-section section-problem" id="problem" aria-label="Как было устроено до этого">
           <div className="section-container">
-            <div className="section-header-centered">
-              <span className="section-eyebrow">ПРОБЛЕМА ИНДУСТРИИ</span>
-              <h2 className="section-title">Как было устроено до этого</h2>
-              <p className="section-lead">
-                Танцевальное сообщество широко географически, но информация внутри него годами оставалась разрозненной и фрагментированной.
-              </p>
-            </div>
+            <SectionHeading
+              align="center"
+              eyebrow="ПРОБЛЕМА ИНДУСТРИИ"
+              title="Как было устроено до этого"
+              lead="Танцевальное сообщество широко географически, но информация внутри него годами оставалась разрозненной и фрагментированной."
+              className="section-header-centered"
+              titleClassName="section-title"
+            />
 
             <div className="problem-cards-grid">
               {problemCards.map((p) => (
-                <div key={p.num} className="problem-card">
+                <SurfaceCard key={p.num} interactive className="problem-card">
                   <div className="problem-num-badge">{p.num}</div>
                   <h3 className="problem-card-title">{p.title}</h3>
                   <p className="problem-card-desc">{p.desc}</p>
-                </div>
+                </SurfaceCard>
               ))}
             </div>
           </div>
@@ -528,14 +513,14 @@ export function LandingPage() {
         {/* 6. SECTION: Solution & 10 Comparisons («Что меняется с On Dance Space») */}
         <section className="landing-section" id="comparison" aria-label="Что меняется с On Dance Space">
           <div className="section-container">
-            <div className="section-header-centered">
-              <span className="section-eyebrow">РЕШЕНИЕ И СРАВНЕНИЕ</span>
-              <h2 className="section-title">Что меняется с On Dance Space</h2>
-              <p className="section-lead">
-                On Dance Space объединяет эти процессы в одной системе: от поиска возможностей до управления расписанием и оплатами.
-                Информация о событии, действия участника и работа организатора связаны между собой.
-              </p>
-            </div>
+            <SectionHeading
+              align="center"
+              eyebrow="РЕШЕНИЕ И СРАВНЕНИЕ"
+              title="Что меняется с On Dance Space"
+              lead="On Dance Space объединяет эти процессы в одной системе: от поиска возможностей до управления расписанием и оплатами. Информация о событии, действия участника и работа организатора связаны между собой."
+              className="section-header-centered"
+              titleClassName="section-title"
+            />
 
             {/* Comparison Table / Rows */}
             <div className="comparison-table-wrapper">
@@ -565,30 +550,31 @@ export function LandingPage() {
               </div>
             </div>
 
-            <div className="comparison-summary-banner">
+            <SurfaceCard className="comparison-summary-banner">
               <div className="summary-banner-pill">ИТОГ ТРАНСФОРМАЦИИ</div>
               <p className="summary-banner-text">
                 <strong>Для танцоров и родителей</strong> — возможность видеть свой сезон целиком и меньше времени тратить на поиск и согласования.{' '}
                 <strong>Для тренеров</strong> — удобно координировать развитие учеников.{' '}
                 <strong>Для организаторов</strong> — сократить объём ручной работы и управлять мероприятием на основе актуальных данных.
               </p>
-            </div>
+            </SurfaceCard>
           </div>
         </section>
 
         {/* 7. SECTION: Community & Career («Больше, чем организация событий») */}
         <section className="landing-section section-community" id="community" aria-label="Сообщество Dancesport">
           <div className="section-container">
-            <div className="section-header-centered">
-              <span className="section-eyebrow">БОЛЬШЕ, ЧЕМ ОРГАНИЗАЦИЯ СОБЫТИЙ</span>
-              <h2 className="section-title">Сообщество, партнёры и развитие</h2>
-              <p className="section-lead">
-                On Dance Space — пространство, которое сопровождает танцора на разных этапах его пути: от первых занятий и соревнований до поиска партнёра и участия в международных событиях.
-              </p>
-            </div>
+            <SectionHeading
+              align="center"
+              eyebrow="БОЛЬШЕ, ЧЕМ ОРГАНИЗАЦИЯ СОБЫТИЙ"
+              title="Сообщество, партнёры и развитие"
+              lead="On Dance Space — пространство, которое сопровождает танцора на разных этапах его пути: от первых занятий и соревнований до поиска партнёра и участия в международных событиях."
+              className="section-header-centered"
+              titleClassName="section-title"
+            />
 
             <div className="community-grid">
-              <div className="community-card">
+              <SurfaceCard interactive className="community-card">
                 <div className="community-card-icon">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -601,9 +587,9 @@ export function LandingPage() {
                 <p className="community-card-desc">
                   Удобная база анкет танцоров: возраст, рост, спортивный разряд, танцевальный класс и предпочтительная программа (латина или стандарт). Быстрый поиск единомышленников для успешного выхода на паркет.
                 </p>
-              </div>
+              </SurfaceCard>
 
-              <div className="community-card">
+              <SurfaceCard interactive className="community-card">
                 <div className="community-card-icon">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                     <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
@@ -615,9 +601,9 @@ export function LandingPage() {
                 <p className="community-card-desc">
                   Результаты соревнований, аналитические обзоры, рейтинги спортсменов и актуальные инфоповоды танцевального спорта. Следите за достижениями и открывайте новые возможности для роста.
                 </p>
-              </div>
+              </SurfaceCard>
 
-              <div className="community-card">
+              <SurfaceCard interactive className="community-card">
                 <div className="community-card-icon">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
@@ -627,7 +613,7 @@ export function LandingPage() {
                 <p className="community-card-desc">
                   От первых пробных шагов в детских группах и любительских номинациях до участия в международных чемпионатах WDSF/WDC и профессиональной тренерской практики.
                 </p>
-              </div>
+              </SurfaceCard>
             </div>
           </div>
         </section>
@@ -635,17 +621,18 @@ export function LandingPage() {
         {/* 8. SECTION: Full Spectrum of Services */}
         <section className="landing-section" id="services" aria-label="Полный спектр услуг">
           <div className="section-container">
-            <div className="section-header-centered">
-              <span className="section-eyebrow">СЕРВИСЫ ПЛАТФОРМЫ</span>
-              <h2 className="section-title">Полный спектр услуг</h2>
-              <p className="section-lead">
-                Платформа создается для удобного поиска танцевальных мероприятий, регистрации участников и оформления билетов онлайн.
-              </p>
-            </div>
+            <SectionHeading
+              align="center"
+              eyebrow="СЕРВИСЫ ПЛАТФОРМЫ"
+              title="Полный спектр услуг"
+              lead="Платформа создается для удобного поиска танцевальных мероприятий, регистрации участников и оформления билетов онлайн."
+              className="section-header-centered"
+              titleClassName="section-title"
+            />
 
             <div className="services-breakdown-grid">
               {servicesBreakdown.map((s) => (
-                <div key={s.num} className="breakdown-card">
+                <SurfaceCard key={s.num} interactive className="breakdown-card">
                   <div className="breakdown-card-top">
                     <span className="breakdown-num">{s.num}</span>
                     <span className="breakdown-badge">{s.badge}</span>
@@ -656,7 +643,7 @@ export function LandingPage() {
                     <span>{s.cta}</span>
                     <span aria-hidden="true">→</span>
                   </Link>
-                </div>
+                </SurfaceCard>
               ))}
             </div>
           </div>
@@ -665,21 +652,22 @@ export function LandingPage() {
         {/* 9. SECTION: How It Works (4 Steps) */}
         <section className="landing-section section-steps" id="how-it-works" aria-label="Как это работает">
           <div className="section-container">
-            <div className="section-header-centered">
-              <span className="section-eyebrow">ПРОСТОТА И ПРОЗРАЧНОСТЬ</span>
-              <h2 className="section-title">Как это работает</h2>
-              <p className="section-lead">
-                Четыре последовательных шага от выбора события до подтверждённого участия.
-              </p>
-            </div>
+            <SectionHeading
+              align="center"
+              eyebrow="ПРОСТОТА И ПРОЗРАЧНОСТЬ"
+              title="Как это работает"
+              lead="Четыре последовательных шага от выбора события до подтверждённого участия."
+              className="section-header-centered"
+              titleClassName="section-title"
+            />
 
             <div className="workflow-steps-grid">
               {howItWorksSteps.map((st) => (
-                <div key={st.num} className="workflow-step-card">
+                <SurfaceCard key={st.num} interactive className="workflow-step-card">
                   <div className="workflow-step-num">{st.num}</div>
                   <h3 className="workflow-step-title">{st.title}</h3>
                   <p className="workflow-step-desc">{st.desc}</p>
-                </div>
+                </SurfaceCard>
               ))}
             </div>
           </div>
@@ -740,29 +728,29 @@ export function LandingPage() {
         {/* 11. SECTION: For Organizers CTA */}
         <section className="landing-section section-organizers" id="organizers" aria-label="Организаторам событий">
           <div className="section-container">
-            <div className="organizer-cta-card">
+            <SurfaceCard className="organizer-cta-card">
               <div className="organizer-cta-content">
-                <span className="section-eyebrow">ОРГАНИЗАТОРАМ ТУРНИРОВ И СБОРОВ</span>
-                <h2 className="organizer-cta-title">Проводите танцевальные турниры или мастер-классы?</h2>
-                <p className="organizer-cta-desc">
-                  On Dance Space поможет представить ваше событие многотысячному танцевальному сообществу.
-                  Автоматизируйте регистрацию пар, приём оплат, управление квотами и расписанием в одной системе.
-                </p>
-                <div className="organizer-cta-actions">
-                  <button
-                    type="button"
-                    className="hero-cta-primary"
+                <SectionHeading
+                  eyebrow="ОРГАНИЗАТОРАМ ТУРНИРОВ И СБОРОВ"
+                  title="Проводите танцевальные турниры или мастер-классы?"
+                  lead="On Dance Space поможет представить ваше событие многотысячному танцевальному сообществу. Автоматизируйте регистрацию пар, приём оплат, управление квотами и расписанием в одной системе."
+                  titleClassName="organizer-cta-title"
+                />
+                <div className="organizer-cta-actions" style={{ marginTop: '24px' }}>
+                  <BrandButton
+                    variant="primary"
+                    size="lg"
                     onClick={() => setContactModalOpen(true)}
                   >
                     <span>Связаться с командой</span>
                     <span aria-hidden="true">→</span>
-                  </button>
-                  <Link to={routes.host} className="hero-cta-secondary">
+                  </BrandButton>
+                  <BrandButton to={routes.host} variant="secondary" size="lg">
                     <span>Панель организатора</span>
-                  </Link>
+                  </BrandButton>
                 </div>
               </div>
-            </div>
+            </SurfaceCard>
           </div>
         </section>
 

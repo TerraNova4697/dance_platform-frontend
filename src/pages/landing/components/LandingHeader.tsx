@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { routes } from '../../../routes'
 import { BrandLogo } from '../../../components/BrandLogo'
+import { BrandButton } from '../../../components/ui/BrandButton'
 import { useAuth } from '../../../hooks/useAuth'
 
 type LandingHeaderProps = {
@@ -307,9 +308,9 @@ export function LandingHeader({ onOpenContact, onOpenVideo }: LandingHeaderProps
           {/* Auth State CTAs */}
           {user ? (
             <div className="header-user-actions">
-              <Link to={routes.profile} className="header-btn-secondary">
+              <BrandButton to={routes.profile} variant="primary" size="sm">
                 <span>Кабинет</span>
-              </Link>
+              </BrandButton>
               <button
                 type="button"
                 className="header-btn-text"
@@ -320,12 +321,12 @@ export function LandingHeader({ onOpenContact, onOpenVideo }: LandingHeaderProps
             </div>
           ) : (
             <div className="header-guest-actions">
-              <Link to={routes.login} className="header-btn-login">
+              <BrandButton to={routes.login} variant="secondary" size="sm">
                 <span>Войти</span>
-              </Link>
-              <Link to={routes.register} className="header-btn-register">
+              </BrandButton>
+              <BrandButton to={routes.register} variant="primary" size="sm">
                 <span>Регистрация</span>
-              </Link>
+              </BrandButton>
             </div>
           )}
 

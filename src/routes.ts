@@ -12,6 +12,7 @@ export const routes = {
   trainers: '/trainers',
   tickets: '/tickets',
   profile: '/profile',
+  club: '/club',
   host: '/host',
   adminHostApplications: '/admin/host-applications',
   event: (id: string) => `/events/${encodeURIComponent(id)}`,

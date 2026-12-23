@@ -3,6 +3,9 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { resendVerificationEmail, FrappeApiError } from '../api/auth'
 import { LoadingScreen } from '../components/LoadingScreen'
 import { BrandLogo } from '../components/BrandLogo'
+import { SurfaceCard } from '../components/ui/SurfaceCard'
+import { SectionHeading } from '../components/ui/SectionHeading'
+import { BrandButton } from '../components/ui/BrandButton'
 import { useAuth } from '../hooks/useAuth'
 import { useAuthStore } from '../stores/authStore'
 
@@ -80,15 +83,18 @@ export function LoginPage() {
 
   return (
     <main className="login-page">
-      <section className="login-card" aria-labelledby="login-title">
+      <SurfaceCard as="section" className="login-card" aria-labelledby="login-title">
         <div style={{ marginBottom: '22px' }}>
           <BrandLogo size={36} showText={true} />
         </div>
-        <div className="login-heading">
-          <p className="eyebrow">on dance space</p>
-          <h1 id="login-title">Добро пожаловать</h1>
-          <p>Войдите, чтобы продолжить работу</p>
-        </div>
+        <SectionHeading
+          as="h1"
+          eyebrow="on dance space"
+          title="Добро пожаловать"
+          lead="Войдите, чтобы продолжить работу"
+          titleId="login-title"
+          className="login-heading"
+        />
 
         {unverifiedEmail && (
           <div className="unverified-callout" role="alert">
@@ -146,16 +152,16 @@ export function LoginPage() {
             </div>
           )}
 
-          <button className="primary-button" type="submit" disabled={submitting}>
+          <BrandButton type="submit" variant="primary" size="md" fullWidth disabled={submitting}>
             {submitting && <span className="button-spinner" aria-hidden="true" />}
             {submitting ? 'Входим…' : 'Войти'}
-          </button>
+          </BrandButton>
 
           <p className="auth-footer-text">
             Еще нет аккаунта? <Link to="/register" className="auth-footer-link">Зарегистрироваться</Link>
           </p>
         </form>
-      </section>
+      </SurfaceCard>
     </main>
   )
 }
