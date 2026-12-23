@@ -160,3 +160,157 @@
   opacity: 0.65;
   cursor: not-allowed;
 }
+
+/* ==========================================================================
+   CURSOR SPOTLIGHT ON INTERACTIVE SURFACE CARDS
+   ========================================================================== */
+.ods-surface-card--interactive::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(212, 175, 140, 0.13) 0%,
+    rgba(212, 175, 140, 0.03) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ods-surface-card--interactive:hover::before {
+  opacity: 1;
+}
+
+.ods-surface-card--interactive > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   INFINITE MARQUEE
+   ========================================================================== */
+.ods-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid rgba(212, 175, 140, 0.14);
+  border-bottom: 1px solid rgba(212, 175, 140, 0.14);
+  background: linear-gradient(90deg, rgba(16, 14, 17, 0.92) 0%, rgba(24, 20, 23, 0.85) 50%, rgba(16, 14, 17, 0.92) 100%);
+  padding: 15px 0;
+  user-select: none;
+}
+
+.ods-marquee::before,
+.ods-marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ods-marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--bg-canvas, #0a0908) 0%, transparent 100%);
+}
+
+.ods-marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--bg-canvas, #0a0908) 0%, transparent 100%);
+}
+
+.ods-marquee-inner {
+  display: flex;
+  width: max-content;
+  animation: ods-marquee-scroll 34s linear infinite;
+}
+
+.ods-marquee:hover .ods-marquee-inner {
+  animation-play-state: paused;
+}
+
+.ods-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+}
+
+.ods-marquee-item {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary, #c4b9ac);
+  white-space: nowrap;
+}
+
+.ods-marquee-sep {
+  font-size: 10px;
+  color: var(--brand-accent, #d4af8c);
+  opacity: 0.75;
+}
+
+@keyframes ods-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================================
+   SCROLL PROGRESS BAR & REVEAL ANIMATION
+   ========================================================================== */
+.ods-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 200;
+  pointer-events: none;
+  background: transparent;
+}
+
+.ods-scroll-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #b8906d 0%, #f3dec3 60%, #ffffff 100%);
+  box-shadow: 0 0 10px rgba(212, 175, 140, 0.55);
+  transition: width 0.08s linear;
+}
+
+.ods-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(4px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.ods-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ods-marquee-inner {
+    animation: none;
+  }
+  .ods-reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}

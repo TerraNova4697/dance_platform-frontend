@@ -149,3 +149,67 @@ export function CommunityGlobeIcon(props: IconProps) {
     </svg>
   )
 }
+
+/** Экосистема: Десять танцев. Один мир. — Золотая лента бесконечности и искра */
+export function EcosystemInfinityIcon(props: IconProps) {
+  const id = useId()
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <GoldDefs id={id} />
+      <path
+        d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"
+        fill={`url(#${id}-fill)`}
+        stroke={`url(#${id}-stroke)`}
+        strokeWidth="1.55"
+      />
+      <path d="M12 4.2l.45 1 1 .45-1 .45-.45 1-.45-1-1-.45 1-.45.45-1z" fill="#FFF5E6" stroke="none" />
+    </svg>
+  )
+}
+
+/** Экосистема: Единое сообщество — Танцоры, тренеры и организаторы */
+export function EcosystemCommunityIcon(props: IconProps) {
+  const id = useId()
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <GoldDefs id={id} />
+      <circle cx="12" cy="7.5" r="2.6" fill={`url(#${id}-fill)`} stroke={`url(#${id}-stroke)`} strokeWidth="1.5" />
+      <path d="M7.5 19.2v-1.7a4.5 4.5 0 0 1 9 0v1.7" fill={`url(#${id}-fill)`} stroke={`url(#${id}-stroke)`} strokeWidth="1.5" />
+      <circle cx="5.8" cy="10" r="1.9" stroke={`url(#${id}-stroke)`} strokeWidth="1.35" strokeOpacity="0.85" />
+      <path d="M2.8 18.8v-1.1a3.2 3.2 0 0 1 3.4-3.1" stroke={`url(#${id}-stroke)`} strokeWidth="1.35" strokeOpacity="0.85" />
+      <circle cx="18.2" cy="10" r="1.9" stroke={`url(#${id}-stroke)`} strokeWidth="1.35" strokeOpacity="0.85" />
+      <path d="M21.2 18.8v-1.1a3.2 3.2 0 0 0-3.4-3.1" stroke={`url(#${id}-stroke)`} strokeWidth="1.35" strokeOpacity="0.85" />
+    </svg>
+  )
+}
+
+/** Экосистема: Полный цикл сервисов — Огранённый ромб с орбитальными дугами */
+export function EcosystemCycleIcon(props: IconProps) {
+  const id = useId()
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <GoldDefs id={id} />
+      <polygon points="12 6.2 16.8 12 12 17.8 7.2 12 12 6.2" fill={`url(#${id}-fill)`} stroke={`url(#${id}-stroke)`} strokeWidth="1.5" />
+      <path d="M4.5 9.2A8.2 8.2 0 0 1 16.2 4.8" stroke={`url(#${id}-stroke)`} strokeWidth="1.35" strokeOpacity="0.8" />
+      <path d="M19.5 14.8A8.2 8.2 0 0 1 7.8 19.2" stroke={`url(#${id}-stroke)`} strokeWidth="1.35" strokeOpacity="0.8" />
+      <circle cx="12" cy="12" r="1.2" fill="#FFF5E6" stroke="none" />
+    </svg>
+  )
+}
+
+/** Экосистема: Развитие по всему миру — Восходящая чемпионская звезда */
+export function EcosystemStarIcon(props: IconProps) {
+  const id = useId()
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <GoldDefs id={id} />
+      <path
+        d="M12 3.2l2.15 5.45 5.75.45-4.4 3.75 1.38 5.65L12 15.45 7.12 18.5l1.38-5.65-4.4-3.75 5.75-.45L12 3.2z"
+        fill={`url(#${id}-fill)`}
+        stroke={`url(#${id}-stroke)`}
+        strokeWidth="1.5"
+      />
+      <path d="M12 7.8l.65 1.55 1.55.65-1.55.65L12 12.2l-.65-1.55-1.55-.65 1.55-.65L12 7.8z" fill="#FFF5E6" stroke="none" />
+    </svg>
+  )
+}

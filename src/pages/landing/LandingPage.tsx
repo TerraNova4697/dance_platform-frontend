@@ -11,6 +11,11 @@ import { OrganizerContactModal } from './components/OrganizerContactModal'
 import { SurfaceCard } from '../../components/ui/SurfaceCard'
 import { SectionHeading } from '../../components/ui/SectionHeading'
 import { BrandButton } from '../../components/ui/BrandButton'
+import { HeroParticlesCanvas } from '../../components/ui/HeroParticlesCanvas'
+import { InfiniteMarquee } from '../../components/ui/InfiniteMarquee'
+import { AnimatedCounter } from '../../components/ui/AnimatedCounter'
+import { ScrollProgressBar } from '../../components/ui/ScrollProgressBar'
+import { RevealOnScroll } from '../../components/ui/RevealOnScroll'
 import {
   EventTrophyIcon,
   RegistrationBibIcon,
@@ -20,8 +25,25 @@ import {
   DanceShopIcon,
   DanceTrainingIcon,
   CommunityGlobeIcon,
+  EcosystemInfinityIcon,
+  EcosystemCommunityIcon,
+  EcosystemCycleIcon,
+  EcosystemStarIcon,
 } from '../../components/ui/ServiceIcons'
 import './landing.css'
+
+const MARQUEE_ITEMS = [
+  'STANDARD · W · T · VW · F · Q',
+  'LATIN · CC · S · R · PD · J',
+  '10 DANCE CHAMPIONSHIPS',
+  'WDSF & WDO ECOSYSTEM',
+  'ASTANA',
+  'ALMATY',
+  'DUBAI',
+  'VIENNA',
+  'PARIS',
+  'ОНЛАЙН-РЕГИСТРАЦИЯ И QR-БИЛЕТЫ',
+]
 
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
@@ -213,6 +235,7 @@ type DisplayEvent = {
 
 export function LandingPage() {
   const [videoModalOpen, setVideoModalOpen] = useState(false)
+  const [heroVideoReady, setHeroVideoReady] = useState(false)
   const [ofertaModalOpen, setOfertaModalOpen] = useState(false)
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false)
   const [contactModalOpen, setContactModalOpen] = useState(false)
@@ -280,6 +303,8 @@ export function LandingPage() {
 
   return (
     <div className="landing-root" id="top">
+      <ScrollProgressBar />
+
       {/* 1. Transparent Floating Header with Submenus & Dropdowns */}
       <LandingHeader
         onOpenContact={() => setContactModalOpen(true)}
@@ -296,18 +321,39 @@ export function LandingPage() {
               className="hero-bg-img"
               loading="eager"
             />
+            <video
+              className={`hero-bg-video${heroVideoReady ? ' is-ready' : ''}`}
+              autoPlay
+              muted
+              playsInline
+              preload="auto"
+              poster={`${baseUrl}hero-dancesport-couple.webp`}
+              onCanPlay={() => setHeroVideoReady(true)}
+            >
+              <source src={`${baseUrl}hero-dancesport-couple.mp4`} type="video/mp4" />
+            </video>
             <div className="hero-bg-gradient" />
           </div>
 
+          <div className="hero-spotlight-beam hero-spotlight-beam--left" aria-hidden="true" />
+          <div className="hero-spotlight-beam hero-spotlight-beam--right" aria-hidden="true" />
+          <HeroParticlesCanvas />
+
           <div className="hero-container">
             <div className="hero-content">
-              <SectionHeading
-                as="h1"
-                eyebrow="ГЛОБАЛЬНАЯ ПЛАТФОРМА DANCESPORT"
-                title="Всё для танцевальных событий в одном месте"
-                titleClassName="hero-title"
-              />
-              <p className="hero-subtitle">
+              <div className="hero-live-badge hero-anim-1">
+                <span className="hero-live-dot" aria-hidden="true" />
+                <span>Сезон 2026–2027 открыт · Онлайн-регистрация на турниры</span>
+              </div>
+              <div className="hero-anim-2">
+                <SectionHeading
+                  as="h1"
+                  eyebrow="ГЛОБАЛЬНАЯ ПЛАТФОРМА DANCESPORT"
+                  title="Всё для танцевальных событий в одном месте"
+                  titleClassName="hero-title"
+                />
+              </div>
+              <p className="hero-subtitle hero-anim-3">
                 <span>Соревнования</span>
                 <span className="hero-subtitle-dot">·</span>
                 <span>Регистрация</span>
@@ -320,7 +366,7 @@ export function LandingPage() {
                 <span className="hero-subtitle-dot">·</span>
                 <span>Сообщество</span>
               </p>
-              <div className="hero-actions">
+              <div className="hero-actions hero-anim-4">
                 <BrandButton to={routes.events} variant="primary" size="lg">
                   <span>Найти события</span>
                   <span aria-hidden="true">→</span>
@@ -426,6 +472,9 @@ export function LandingPage() {
           </section>
         </div>
 
+        {/* 3.5 Infinite Marquee Strip */}
+        <InfiniteMarquee items={MARQUEE_ITEMS} />
+
         {/* 4. SECTION: About Us & Mission */}
         <section className="landing-section" id="mission" aria-label="О нас и миссия">
           <div className="section-container">
@@ -469,11 +518,11 @@ export function LandingPage() {
                 </p>
                 <div className="mission-stats-list">
                   <div className="mission-stat-item">
-                    <span className="mission-stat-val">10+</span>
+                    <span className="mission-stat-val"><AnimatedCounter target={10} suffix="+" /></span>
                     <span className="mission-stat-lbl">танцевальных дисциплин Latin & Standard</span>
                   </div>
                   <div className="mission-stat-item">
-                    <span className="mission-stat-val">100%</span>
+                    <span className="mission-stat-val"><AnimatedCounter target={100} suffix="%" /></span>
                     <span className="mission-stat-lbl">прозрачность статусов оплат и регистраций</span>
                   </div>
                   <div className="mission-stat-item">
@@ -489,22 +538,26 @@ export function LandingPage() {
         {/* 5. SECTION: The Problem («Как было устроено до этого») */}
         <section className="landing-section section-problem" id="problem" aria-label="Как было устроено до этого">
           <div className="section-container">
-            <SectionHeading
-              align="center"
-              eyebrow="ПРОБЛЕМА ИНДУСТРИИ"
-              title="Как было устроено до этого"
-              lead="Танцевальное сообщество широко географически, но информация внутри него годами оставалась разрозненной и фрагментированной."
-              className="section-header-centered"
-              titleClassName="section-title"
-            />
+            <RevealOnScroll>
+              <SectionHeading
+                align="center"
+                eyebrow="ПРОБЛЕМА ИНДУСТРИИ"
+                title="Как было устроено до этого"
+                lead="Танцевальное сообщество широко географически, но информация внутри него годами оставалась разрозненной и фрагментированной."
+                className="section-header-centered"
+                titleClassName="section-title"
+              />
+            </RevealOnScroll>
 
             <div className="problem-cards-grid">
-              {problemCards.map((p) => (
-                <SurfaceCard key={p.num} interactive className="problem-card">
-                  <div className="problem-num-badge">{p.num}</div>
-                  <h3 className="problem-card-title">{p.title}</h3>
-                  <p className="problem-card-desc">{p.desc}</p>
-                </SurfaceCard>
+              {problemCards.map((p, idx) => (
+                <RevealOnScroll key={p.num} delayMs={idx * 70}>
+                  <SurfaceCard interactive className="problem-card">
+                    <div className="problem-num-badge">{p.num}</div>
+                    <h3 className="problem-card-title">{p.title}</h3>
+                    <p className="problem-card-desc">{p.desc}</p>
+                  </SurfaceCard>
+                </RevealOnScroll>
               ))}
             </div>
           </div>
@@ -621,29 +674,33 @@ export function LandingPage() {
         {/* 8. SECTION: Full Spectrum of Services */}
         <section className="landing-section" id="services" aria-label="Полный спектр услуг">
           <div className="section-container">
-            <SectionHeading
-              align="center"
-              eyebrow="СЕРВИСЫ ПЛАТФОРМЫ"
-              title="Полный спектр услуг"
-              lead="Платформа создается для удобного поиска танцевальных мероприятий, регистрации участников и оформления билетов онлайн."
-              className="section-header-centered"
-              titleClassName="section-title"
-            />
+            <RevealOnScroll>
+              <SectionHeading
+                align="center"
+                eyebrow="СЕРВИСЫ ПЛАТФОРМЫ"
+                title="Полный спектр услуг"
+                lead="Платформа создается для удобного поиска танцевальных мероприятий, регистрации участников и оформления билетов онлайн."
+                className="section-header-centered"
+                titleClassName="section-title"
+              />
+            </RevealOnScroll>
 
             <div className="services-breakdown-grid">
-              {servicesBreakdown.map((s) => (
-                <SurfaceCard key={s.num} interactive className="breakdown-card">
-                  <div className="breakdown-card-top">
-                    <span className="breakdown-num">{s.num}</span>
-                    <span className="breakdown-badge">{s.badge}</span>
-                  </div>
-                  <h3 className="breakdown-title">{s.title}</h3>
-                  <p className="breakdown-desc">{s.desc}</p>
-                  <Link to={s.link} className="breakdown-cta">
-                    <span>{s.cta}</span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </SurfaceCard>
+              {servicesBreakdown.map((s, idx) => (
+                <RevealOnScroll key={s.num} delayMs={idx * 70}>
+                  <SurfaceCard interactive className="breakdown-card">
+                    <div className="breakdown-card-top">
+                      <span className="breakdown-num">{s.num}</span>
+                      <span className="breakdown-badge">{s.badge}</span>
+                    </div>
+                    <h3 className="breakdown-title">{s.title}</h3>
+                    <p className="breakdown-desc">{s.desc}</p>
+                    <Link to={s.link} className="breakdown-cta">
+                      <span>{s.cta}</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </SurfaceCard>
+                </RevealOnScroll>
               ))}
             </div>
           </div>
@@ -652,22 +709,26 @@ export function LandingPage() {
         {/* 9. SECTION: How It Works (4 Steps) */}
         <section className="landing-section section-steps" id="how-it-works" aria-label="Как это работает">
           <div className="section-container">
-            <SectionHeading
-              align="center"
-              eyebrow="ПРОСТОТА И ПРОЗРАЧНОСТЬ"
-              title="Как это работает"
-              lead="Четыре последовательных шага от выбора события до подтверждённого участия."
-              className="section-header-centered"
-              titleClassName="section-title"
-            />
+            <RevealOnScroll>
+              <SectionHeading
+                align="center"
+                eyebrow="ПРОСТОТА И ПРОЗРАЧНОСТЬ"
+                title="Как это работает"
+                lead="Четыре последовательных шага от выбора события до подтверждённого участия."
+                className="section-header-centered"
+                titleClassName="section-title"
+              />
+            </RevealOnScroll>
 
             <div className="workflow-steps-grid">
-              {howItWorksSteps.map((st) => (
-                <SurfaceCard key={st.num} interactive className="workflow-step-card">
-                  <div className="workflow-step-num">{st.num}</div>
-                  <h3 className="workflow-step-title">{st.title}</h3>
-                  <p className="workflow-step-desc">{st.desc}</p>
-                </SurfaceCard>
+              {howItWorksSteps.map((st, idx) => (
+                <RevealOnScroll key={st.num} delayMs={idx * 70}>
+                  <SurfaceCard interactive className="workflow-step-card">
+                    <div className="workflow-step-num">{st.num}</div>
+                    <h3 className="workflow-step-title">{st.title}</h3>
+                    <p className="workflow-step-desc">{st.desc}</p>
+                  </SurfaceCard>
+                </RevealOnScroll>
               ))}
             </div>
           </div>
@@ -688,38 +749,40 @@ export function LandingPage() {
             </div>
 
             <div className="events-cards-grid">
-              {displayEvents.map((event) => (
-                <Link key={event.id} to={event.route} className="landing-event-card">
-                  <div className="card-media">
-                    <img src={event.image} alt={event.title} className="card-media-img" loading="lazy" />
-                  </div>
-                  <div className="card-body">
-                    <div>
-                      <h3 className="card-title">{event.title}</h3>
-                      <div className="card-meta-list">
-                        <div className="card-meta-item">
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                            <line x1="16" y1="2" x2="16" y2="6" />
-                            <line x1="8" y1="2" x2="8" y2="6" />
-                            <line x1="3" y1="10" x2="21" y2="10" />
-                          </svg>
-                          <span>{event.dateLabel}</span>
-                        </div>
-                        <div className="card-meta-item">
-                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                            <circle cx="12" cy="10" r="3" />
-                          </svg>
-                          <span>{event.location}</span>
+              {displayEvents.map((event, idx) => (
+                <RevealOnScroll key={event.id} delayMs={idx * 70}>
+                  <Link to={event.route} className="landing-event-card">
+                    <div className="card-media">
+                      <img src={event.image} alt={event.title} className="card-media-img" loading="lazy" />
+                    </div>
+                    <div className="card-body">
+                      <div>
+                        <h3 className="card-title">{event.title}</h3>
+                        <div className="card-meta-list">
+                          <div className="card-meta-item">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                              <line x1="16" y1="2" x2="16" y2="6" />
+                              <line x1="8" y1="2" x2="8" y2="6" />
+                              <line x1="3" y1="10" x2="21" y2="10" />
+                            </svg>
+                            <span>{event.dateLabel}</span>
+                          </div>
+                          <div className="card-meta-item">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                              <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            <span>{event.location}</span>
+                          </div>
                         </div>
                       </div>
+                      <div className="card-arrow-circle" aria-hidden="true">
+                        <span>→</span>
+                      </div>
                     </div>
-                    <div className="card-arrow-circle" aria-hidden="true">
-                      <span>→</span>
-                    </div>
-                  </div>
-                </Link>
+                  </Link>
+                </RevealOnScroll>
               ))}
             </div>
           </div>
@@ -765,23 +828,33 @@ export function LandingPage() {
               </div>
               <div className="ecosystem-pillars">
                 <div className="ecosystem-pillar">
-                  <span className="pillar-icon">∞</span>
+                  <span className="pillar-icon" aria-hidden="true">
+                    <EcosystemInfinityIcon width={19} height={19} />
+                  </span>
                   <span className="pillar-text">Десять танцев. Один мир.</span>
                 </div>
                 <div className="ecosystem-pillar">
-                  <span className="pillar-icon">🌐</span>
+                  <span className="pillar-icon" aria-hidden="true">
+                    <CommunityGlobeIcon width={19} height={19} />
+                  </span>
                   <span className="pillar-text">Международные события</span>
                 </div>
                 <div className="ecosystem-pillar">
-                  <span className="pillar-icon">👥</span>
+                  <span className="pillar-icon" aria-hidden="true">
+                    <EcosystemCommunityIcon width={19} height={19} />
+                  </span>
                   <span className="pillar-text">Единое сообщество танцоров, тренеров и организаторов</span>
                 </div>
                 <div className="ecosystem-pillar">
-                  <span className="pillar-icon">❖</span>
+                  <span className="pillar-icon" aria-hidden="true">
+                    <EcosystemCycleIcon width={19} height={19} />
+                  </span>
                   <span className="pillar-text">Полный цикл сервисов от регистрации до трансляции</span>
                 </div>
                 <div className="ecosystem-pillar">
-                  <span className="pillar-icon">☆</span>
+                  <span className="pillar-icon" aria-hidden="true">
+                    <EcosystemStarIcon width={19} height={19} />
+                  </span>
                   <span className="pillar-text">Развитие танцевального спорта по всему миру</span>
                 </div>
               </div>

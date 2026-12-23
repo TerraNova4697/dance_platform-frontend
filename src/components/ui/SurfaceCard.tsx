@@ -1,4 +1,4 @@
-import type { ReactNode, HTMLAttributes } from 'react'
+import type { ReactNode, HTMLAttributes, MouseEvent } from 'react'
 
 type SurfaceCardProps = {
   children: ReactNode
@@ -11,6 +11,7 @@ export function SurfaceCard({
   interactive = false,
   as: Tag = 'div',
   className = '',
+  onMouseMove,
   ...rest
 }: SurfaceCardProps) {
   const classes = [
@@ -21,8 +22,19 @@ export function SurfaceCard({
     .filter(Boolean)
     .join(' ')
 
+  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
+    if (interactive) {
+      const rect = e.currentTarget.getBoundingClientRect()
+      const x = ((e.clientX - rect.left) / rect.width) * 100
+      const y = ((e.clientY - rect.top) / rect.height) * 100
+      e.currentTarget.style.setProperty('--mx', `${x.toFixed(1)}%`)
+      e.currentTarget.style.setProperty('--my', `${y.toFixed(1)}%`)
+    }
+    onMouseMove?.(e)
+  }
+
   return (
-    <Tag className={classes} {...rest}>
+    <Tag className={classes} onMouseMove={handleMouseMove} {...rest}>
       {children}
     </Tag>
   )
