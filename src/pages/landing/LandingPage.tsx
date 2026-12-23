@@ -1,5 +1,5 @@
-import { useState, useMemo } from 'react'
-import { Link } from 'react-router-dom'
+import { useState, useMemo, useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { routes } from '../../routes'
 import { getEventsCatalog } from '../../services/eventsCatalog'
@@ -234,11 +234,21 @@ type DisplayEvent = {
 }
 
 export function LandingPage() {
+  const location = useLocation()
   const [videoModalOpen, setVideoModalOpen] = useState(false)
   const [heroVideoReady, setHeroVideoReady] = useState(false)
   const [ofertaModalOpen, setOfertaModalOpen] = useState(false)
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false)
   const [contactModalOpen, setContactModalOpen] = useState(false)
+
+  useEffect(() => {
+    if (!location.hash) return
+    const targetId = location.hash.replace('#', '')
+    const el = document.getElementById(targetId)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [location.hash])
 
   const { data: catalogEvents = [] } = useQuery<EventPreview[]>({
     queryKey: ['landing-catalog-events'],

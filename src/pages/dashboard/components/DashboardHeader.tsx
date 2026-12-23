@@ -6,6 +6,7 @@ import { Icon } from './Icons'
 import { BrandLogo } from '../../../components/BrandLogo'
 import { useAuth } from '../../../hooks/useAuth'
 import { getDashboardProfile } from '../../../services/dashboard'
+import { LandingHeader } from '../../landing/components/LandingHeader'
 
 const mobileLinks = [
   ['Главная', routes.home, 'home'],
@@ -49,11 +50,7 @@ export function DashboardHeader({
       return customNavLinks
     }
     if (!user) {
-      return [
-        ['Главная', routes.home],
-        ['Мероприятия', routes.events],
-        ['Тренеры', routes.trainers],
-      ]
+      return []
     }
     const links: [string, string][] = [
       ['Главная', routes.home],
@@ -69,6 +66,10 @@ export function DashboardHeader({
     links.push(['Календарь', routes.calendar])
     return links
   }, [hasHostRole, user, customNavLinks])
+
+  if (!user && !customNavLinks) {
+    return <LandingHeader variant="sticky" />
+  }
 
   const initial = firstName.charAt(0).toUpperCase() || 'D'
 

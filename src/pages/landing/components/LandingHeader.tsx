@@ -1,13 +1,16 @@
 import { useState, useEffect, useRef } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { routes } from '../../../routes'
 import { BrandLogo } from '../../../components/BrandLogo'
 import { BrandButton } from '../../../components/ui/BrandButton'
 import { useAuth } from '../../../hooks/useAuth'
+import { OrganizerContactModal } from './OrganizerContactModal'
+import '../landing.css'
 
 type LandingHeaderProps = {
-  onOpenContact: () => void
-  onOpenVideo: () => void
+  onOpenContact?: () => void
+  onOpenVideo?: () => void
+  variant?: 'floating' | 'sticky'
 }
 
 type MenuItem = {
@@ -79,13 +82,16 @@ const menuGroups: MenuGroup[] = [
   },
 ]
 
-export function LandingHeader({ onOpenContact, onOpenVideo }: LandingHeaderProps) {
+export function LandingHeader({ onOpenContact, onOpenVideo, variant = 'floating' }: LandingHeaderProps) {
   const navigate = useNavigate()
+  const location = useLocation()
   const { user, logout } = useAuth()
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [mobileOpenGroup, setMobileOpenGroup] = useState<string | null>(null)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [internalContactOpen, setInternalContactOpen] = useState(false)
+  const [internalVideoOpen, setInternalVideoOpen] = useState(false)
   const navRef = useRef<HTMLDivElement>(null)
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -153,7 +159,6 @@ export function LandingHeader({ onOpenContact, onOpenVideo }: LandingHeaderProps
 
   const handleAnchorClick = (e: React.MouseEvent, href?: string) => {
     if (!href || !href.startsWith('#')) return
-    e.preventDefault()
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current)
       closeTimeoutRef.current = null
@@ -162,12 +167,19 @@ export function LandingHeader({ onOpenContact, onOpenVideo }: LandingHeaderProps
     setMobileMenuOpen(false)
     const targetId = href.replace('#', '')
     if (targetId === 'top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      const isLandingPath = location.pathname === '/' || location.pathname === '/welcome'
+      if (isLandingPath) {
+        e.preventDefault()
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
       return
     }
+    e.preventDefault()
     const element = document.getElementById(targetId)
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    } else {
+      navigate(`/${href}`)
     }
   }
 
@@ -180,14 +192,22 @@ export function LandingHeader({ onOpenContact, onOpenVideo }: LandingHeaderProps
       e.preventDefault()
       setActiveDropdown(null)
       setMobileMenuOpen(false)
-      onOpenContact()
+      if (onOpenContact) {
+        onOpenContact()
+      } else {
+        setInternalContactOpen(true)
+      }
       return
     }
     if (item.action === 'video') {
       e.preventDefault()
       setActiveDropdown(null)
       setMobileMenuOpen(false)
-      onOpenVideo()
+      if (onOpenVideo) {
+        onOpenVideo()
+      } else {
+        setInternalVideoOpen(true)
+      }
       return
     }
     if (item.href) {
@@ -202,7 +222,8 @@ export function LandingHeader({ onOpenContact, onOpenVideo }: LandingHeaderProps
   }
 
   return (
-    <header className={`landing-header ${isScrolled ? 'is-scrolled' : ''}`}>
+    <>
+    <header className={`landing-header ${variant === 'sticky' ? 'landing-header--sticky' : ''} ${isScrolled ? 'is-scrolled' : ''}`}>
       <div className="landing-header-inner" ref={navRef}>
         {/* Brand Logo */}
         <Link
@@ -446,5 +467,42 @@ export function LandingHeader({ onOpenContact, onOpenVideo }: LandingHeaderProps
         </div>
       )}
     </header>
+
+    {!onOpenContact && (
+      <OrganizerContactModal
+        isOpen={internalContactOpen}
+        onClose={() => setInternalContactOpen(false)}
+      />
+    )}
+
+    {!onOpenVideo && internalVideoOpen && (
+      <div
+        className="video-modal-overlay"
+        onClick={() => setInternalVideoOpen(false)}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Промо-видео Dancesport"
+      >
+        <div className="video-modal-container" onClick={(e) => e.stopPropagation()}>
+          <button
+            type="button"
+            className="video-modal-close"
+            onClick={() => setInternalVideoOpen(false)}
+            aria-label="Закрыть видео"
+          >
+            ✕
+          </button>
+          <div className="video-modal-iframe-wrap">
+            <iframe
+              src="https://player.vimeo.com/video/1035763218?autoplay=1&title=0&byline=0&portrait=0"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowFullScreen
+              title="Dancesport Festival Promo"
+            />
+          </div>
+        </div>
+      </div>
+    )}
+    </>
   )
 }
