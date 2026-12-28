@@ -189,17 +189,19 @@
 }
 
 .button.primary.large {
+  position: relative;
+  overflow: hidden;
   width: 100%;
-  padding: 14px 24px;
-  font-size: 15px;
+  padding: 15px 28px;
+  font-size: 15.5px;
   font-weight: 600;
-  border-radius: 12px;
+  border-radius: var(--radius-md, 14px);
   background: var(--brand-accent-gradient);
   color: var(--text-on-gold, #16110C);
-  border: 1px solid rgba(255, 248, 238, 0.35);
+  border: 1px solid rgba(255, 248, 238, 0.28);
   box-shadow: var(--shadow-btn-dark);
   cursor: pointer;
-  transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .button.primary.large:hover:not(:disabled) {

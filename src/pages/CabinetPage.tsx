@@ -57,6 +57,8 @@ import { type Country } from 'react-phone-number-input'
 import { formatDateTime } from '../utils/date'
 import { routes } from '../routes'
 import { HostApplicationSection } from './host/HostApplicationSection'
+import { DashboardHeader } from './dashboard/components/DashboardHeader'
+import { useAuth } from '../hooks/useAuth'
 import './CabinetPage.css'
 
 function toggleItem(list: string[], item: string): string[] {
@@ -74,10 +76,13 @@ type TabType =
 
 export function CabinetPage() {
   const navigate = useNavigate()
+  const { logout } = useAuth()
+  const [isLoggingOut, setIsLoggingOut] = useState(false)
 
   const [loading, setLoading] = useState(true)
   const [context, setContext] = useState<CabinetContext | null>(null)
-  const [activeTab, setActiveTab] = useState<TabType>('trainer_profile')
+  const [activeTab, setActiveTab] = useState<TabType>('athlete_profile')
+  const [enableNonDancerFeatures] = useState(false)
   const [apiError, setApiError] = useState<string | null>(null)
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
 
@@ -282,7 +287,7 @@ export function CabinetPage() {
         setTrainerPhoto(data.trainer.photo || data.person.photo || '')
         setTrainerDirections(data.trainer.directions || [])
         setTrainerClubs((data.trainer.clubs || []).map((c) => c.club))
-        setActiveTab('trainer_profile')
+        setActiveTab('athlete_profile')
       } else if (data.athlete) {
         setActiveTab('athlete_profile')
       }
@@ -899,8 +904,25 @@ export function CabinetPage() {
   const isTrainer = roles.is_trainer
   const isAthlete = roles.is_athlete
 
+  async function handleLogout() {
+    setIsLoggingOut(true)
+    try {
+      await logout()
+      navigate(routes.login, { replace: true })
+    } catch {
+      setIsLoggingOut(false)
+    }
+  }
+
   return (
-    <div className="cabinet-page">
+    <>
+      <DashboardHeader
+        firstName={person.first_name || 'Танцор'}
+        avatarUrl={person.photo || undefined}
+        onLogout={() => void handleLogout()}
+        isLoggingOut={isLoggingOut}
+      />
+      <div className="cabinet-page">
       {/* Top Header Card */}
       <header className="cabinet-card cabinet-header-card">
         <div className="cabinet-user-info">
@@ -915,8 +937,8 @@ export function CabinetPage() {
           </div>
           <div className="cabinet-user-details">
             <div className="cabinet-name-row">
-              <h2>{publicName || `${person.first_name} ${person.last_name}`}</h2>
-              {isTrainer && (
+              <h2>{person.first_name || person.last_name ? `${person.first_name} ${person.last_name}`.trim() : publicName}</h2>
+              {enableNonDancerFeatures && isTrainer && (
                 <span
                   className={
                     roles.trainer_verification_status === 'Verified' ? 'badge-verified' : 'badge-pending-verify'
@@ -932,10 +954,10 @@ export function CabinetPage() {
             </div>
             <div className="cabinet-roles-row">
               <span className="role-chip">Роли:</span>
-              {isTrainer && <span className="role-badge role-badge-trainer">Тренер</span>}
+              {enableNonDancerFeatures && isTrainer && <span className="role-badge role-badge-trainer">Тренер</span>}
               {isAthlete && <span className="role-badge role-badge-athlete">Танцор</span>}
-              {roles.is_host && <span className="role-badge role-badge-trainer">Организатор ✓</span>}
-              {!roles.is_host && roles.host_application_status && (
+              {enableNonDancerFeatures && roles.is_host && <span className="role-badge role-badge-trainer">Организатор ✓</span>}
+              {enableNonDancerFeatures && !roles.is_host && roles.host_application_status && (
                 <span className="badge-pending-verify">
                   Заявка Организатора: {roles.host_application_status}
                 </span>
@@ -946,7 +968,7 @@ export function CabinetPage() {
 
         {/* Action: Connect second role */}
         <div className="cabinet-header-actions">
-          {roles.is_host ? (
+          {enableNonDancerFeatures && (roles.is_host ? (
             <button
               type="button"
               className="primary-button add-role-btn"
@@ -964,8 +986,8 @@ export function CabinetPage() {
                 ? '📋 Статус заявки Организатора'
                 : '+ Стать Организатором (Физ. лицо)'}
             </button>
-          )}
-          {roles.is_admin && (
+          ))}
+          {enableNonDancerFeatures && roles.is_admin && (
             <button
               type="button"
               className="secondary-button add-role-btn"
@@ -974,7 +996,7 @@ export function CabinetPage() {
               🛡️ Модерация заявок
             </button>
           )}
-          {!isTrainer && (
+          {enableNonDancerFeatures && !isTrainer && (
             <button
               type="button"
               className="secondary-button add-role-btn"
@@ -1014,7 +1036,7 @@ export function CabinetPage() {
 
       {/* Tabs Menu */}
       <nav className="cabinet-tabs" aria-label="Меню кабинета">
-        {isTrainer && (
+        {enableNonDancerFeatures && isTrainer && (
           <>
             <button
               type="button"
@@ -1054,36 +1076,35 @@ export function CabinetPage() {
               className={`cabinet-tab ${activeTab === 'athlete_profile' ? 'active' : ''}`}
               onClick={() => setActiveTab('athlete_profile')}
             >
-              🩰 Профиль и прикрепления
-              {(athleteData?.clubs.invited.length || 0) > 0 && (
-                <span className="tab-badge">
-                  {athleteData?.clubs.invited.length}
-                </span>
-              )}
+              🩰 Профиль танцора
             </button>
-            <button
-              type="button"
-              className={`cabinet-tab ${activeTab === 'athlete_booking' ? 'active' : ''}`}
-              onClick={() => setActiveTab('athlete_booking')}
-            >
-              📅 Запись на тренировки
-            </button>
+            {enableNonDancerFeatures && (
+              <button
+                type="button"
+                className={`cabinet-tab ${activeTab === 'athlete_booking' ? 'active' : ''}`}
+                onClick={() => setActiveTab('athlete_booking')}
+              >
+                📅 Запись на тренировки
+              </button>
+            )}
           </>
         )}
-        <button
-          type="button"
-          className={`cabinet-tab ${activeTab === 'host_section' ? 'active' : ''}`}
-          onClick={() => setActiveTab('host_section')}
-        >
-          {roles.is_host
-            ? '🎭 Кабинет Организатора'
-            : roles.host_application_status
-              ? '📋 Заявка Организатора'
-              : '🎭 Стать Организатором'}
-          {roles.host_application_status === 'Changes Requested' && (
-            <span className="tab-badge">!</span>
-          )}
-        </button>
+        {enableNonDancerFeatures && (
+          <button
+            type="button"
+            className={`cabinet-tab ${activeTab === 'host_section' ? 'active' : ''}`}
+            onClick={() => setActiveTab('host_section')}
+          >
+            {roles.is_host
+              ? '🎭 Кабинет Организатора'
+              : roles.host_application_status
+                ? '📋 Заявка Организатора'
+                : '🎭 Стать Организатором'}
+            {roles.host_application_status === 'Changes Requested' && (
+              <span className="tab-badge">!</span>
+            )}
+          </button>
+        )}
       </nav>
 
       {/* Tab 1: Trainer Profile */}
@@ -2344,6 +2365,7 @@ export function CabinetPage() {
           </section>
 
           {/* Section 2: Студии и клубы */}
+          {enableNonDancerFeatures && (
           <section className="cabinet-card tab-content-card">
             <div className="section-head">
               <h3>Студии и клубы</h3>
@@ -2463,6 +2485,7 @@ export function CabinetPage() {
               )}
             </div>
           </section>
+          )}
 
           {/* Section 3: Лиги */}
           <section className="cabinet-card tab-content-card">
@@ -2908,6 +2931,7 @@ export function CabinetPage() {
           onComplete={(cropped) => void handleConfirmAthleteAvatar(cropped)}
         />
       )}
-    </div>
+      </div>
+    </>
   )
 }

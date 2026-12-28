@@ -4,9 +4,9 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/frontend',
+  base: '/',
   build: {
-    outDir: '../my_app/public/frontend',
+    outDir: '../dance_platform/public/frontend',
     emptyOutDir: true,
     manifest: true,
   },
@@ -15,9 +15,9 @@ export default defineConfig({
     port: 5180,        // Назначаем порт 3000 (или 5180)
     strictPort: true,
     hmr: {
-        host: 'dance.frappe', // Хост, через который вы заходите из браузера
-        clientPort: 80,       // Порт Nginx (или 9001/8000, если используете другой)
-      },
+      ...(process.env.VITE_HMR_HOST ? { host: process.env.VITE_HMR_HOST } : {}),
+      clientPort: 80,
+    },
     proxy: {
       '/api': {
         target: 'http://dance.frappe',

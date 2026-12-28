@@ -14,6 +14,8 @@ import { CountryPhoneInput } from '../../components/CountryPhoneInput'
 import { DebouncedSearchSelect } from '../../components/DebouncedSearchSelect'
 import { LoadingScreen } from '../../components/LoadingScreen'
 import { DashboardHeader } from '../dashboard/components/DashboardHeader'
+import { CrmHeader } from '../crm/components/CrmHeader'
+import { isCrmPortal } from '../../utils/portal'
 import { routes } from '../../routes'
 import { useAuthStore } from '../../stores/authStore'
 import { formatDateTime } from '../../utils/date'
@@ -1250,10 +1252,17 @@ export function HostDashboardPage() {
 
   return (
     <div className="host-page">
-      <DashboardHeader
-        firstName={person?.first_name || 'Организатор'}
-        onLogout={() => void handleLogout()}
-      />
+      {isCrmPortal() ? (
+        <CrmHeader
+          userName={person?.first_name || 'Организатор'}
+          onLogout={() => void handleLogout()}
+        />
+      ) : (
+        <DashboardHeader
+          firstName={person?.first_name || 'Организатор'}
+          onLogout={() => void handleLogout()}
+        />
+      )}
       <HostDashboardView />
     </div>
   )

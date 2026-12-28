@@ -1,11 +1,9 @@
 import { useMemo } from 'react'
 import { NavLink } from 'react-router-dom'
-import { useQuery } from '@tanstack/react-query'
 import { routes } from '../../../routes'
 import { Icon } from './Icons'
 import { BrandLogo } from '../../../components/BrandLogo'
 import { useAuth } from '../../../hooks/useAuth'
-import { getDashboardProfile } from '../../../services/dashboard'
 import { LandingHeader } from '../../landing/components/LandingHeader'
 
 const mobileLinks = [
@@ -29,21 +27,12 @@ type DashboardHeaderProps = {
 export function DashboardHeader({
   firstName,
   avatarUrl,
-  hasHostRole: hasHostRoleProp,
   onLogout,
   isLoggingOut = false,
   actionLabel,
   customNavLinks,
 }: DashboardHeaderProps) {
   const { user } = useAuth()
-  const profileQuery = useQuery({
-    queryKey: ['dashboard', 'profile', user],
-    queryFn: () => getDashboardProfile(user ?? ''),
-    enabled: Boolean(user) && hasHostRoleProp === undefined,
-    staleTime: 60_000,
-  })
-
-  const hasHostRole = hasHostRoleProp ?? Boolean(profileQuery.data?.hasHostRole)
 
   const desktopLinks = useMemo(() => {
     if (customNavLinks) {
@@ -57,15 +46,10 @@ export function DashboardHeader({
       ['Мероприятия', routes.events],
       ['Билеты', routes.tickets],
       ['Кабинет', routes.profile],
-      ['Организатор', routes.host],
-      ['Тренеры', routes.trainers],
+      ['Календарь', routes.calendar],
     ]
-    if (hasHostRole) {
-      links.push(['Мои мероприятия', routes.myEvents])
-    }
-    links.push(['Календарь', routes.calendar])
     return links
-  }, [hasHostRole, user, customNavLinks])
+  }, [user, customNavLinks])
 
   if (!user && !customNavLinks) {
     return <LandingHeader variant="sticky" />

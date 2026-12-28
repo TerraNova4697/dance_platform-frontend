@@ -9,6 +9,8 @@ import {
 } from '../../api/hostCabinet'
 import { LoadingScreen } from '../../components/LoadingScreen'
 import { DashboardHeader } from '../dashboard/components/DashboardHeader'
+import { CrmHeader } from '../crm/components/CrmHeader'
+import { isCrmPortal } from '../../utils/portal'
 import { routes } from '../../routes'
 import { useAuthStore } from '../../stores/authStore'
 import { formatDateTime } from '../../utils/date'
@@ -147,10 +149,18 @@ export function AdminHostApplicationsPage() {
 
   return (
     <div className="admin-page">
-      <DashboardHeader
-        firstName={person?.first_name || 'Администратор'}
-        onLogout={() => void handleLogout()}
-      />
+      {isCrmPortal() ? (
+        <CrmHeader
+          userName={person?.first_name || 'Администратор'}
+          isAdmin={true}
+          onLogout={() => void handleLogout()}
+        />
+      ) : (
+        <DashboardHeader
+          firstName={person?.first_name || 'Администратор'}
+          onLogout={() => void handleLogout()}
+        />
+      )}
 
       <main className="admin-container">
         <header className="admin-header-card">

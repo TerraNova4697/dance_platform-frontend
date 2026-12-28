@@ -1,6 +1,5 @@
 import type { UseQueryResult } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
-import { routes } from '../../../routes'
 import type { NearbyEventsSummary } from '../../../services/nearbySummary'
 import { Icon } from './Icons'
 
@@ -43,17 +42,6 @@ export function DiscoveryCtas({ query }: { query: UseQueryResult<NearbyEventsSum
             <Icon name="pin" size={25} />
           </i>
         </div>
-      </article>
-      <article className="trainer-cta">
-        <div className="training-icon">
-          <Icon name="training" size={28} />
-        </div>
-        <span className="overline">Тренировки</span>
-        <h2>Найдите своего тренера</h2>
-        <p>Выберите направление и удобное время для тренировки.</p>
-        <Link className="button primary" to={routes.trainers}>
-          Найти тренера
-        </Link>
       </article>
     </section>
   )

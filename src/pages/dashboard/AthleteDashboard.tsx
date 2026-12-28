@@ -4,10 +4,11 @@ import { useDashboardQueries } from '../../hooks/dashboard/useDashboardQueries'
 import { useAuth } from '../../hooks/useAuth'
 import { getGreeting } from '../../utils/date'
 import { DashboardHeader } from './components/DashboardHeader'
-import { MyEventsSection, UpcomingEventsSection } from './components/EventWidgets'
+import { UpcomingEventsSection } from './components/EventWidgets'
 import { ImportantNotification, NextActivityCard, SchedulePreview } from './components/PersonalWidgets'
 import { DiscoveryCtas } from './components/DiscoveryCtas'
-import { MyTrainingsSection } from './components/TrainingWidgets'
+import { ScrollProgressBar } from '../../components/ui/ScrollProgressBar'
+import { RevealOnScroll } from '../../components/ui/RevealOnScroll'
 import './dashboard.css'
 
 export function AthleteDashboard() {
@@ -29,6 +30,7 @@ export function AthleteDashboard() {
 
   return (
     <div className="dashboard-page">
+      <ScrollProgressBar />
       <DashboardHeader
         firstName={firstName}
         avatarUrl={queries.profile.data?.avatarUrl}
@@ -37,17 +39,25 @@ export function AthleteDashboard() {
         isLoggingOut={isLoggingOut}
       />
       <main className="dashboard-main">
-        <section className="greeting-section">
-          <p>{getGreeting()}, {firstName} <span aria-hidden="true">👋</span></p>
-          <h1>Вот что у вас запланировано.</h1>
-        </section>
+        <RevealOnScroll>
+          <section className="greeting-section">
+            <p>{getGreeting()}, {firstName} <span aria-hidden="true">👋</span></p>
+            <h1>Вот что у вас запланировано.</h1>
+          </section>
+        </RevealOnScroll>
         <ImportantNotification query={queries.notifications} />
-        <NextActivityCard query={queries.nextActivity} />
-        <SchedulePreview query={queries.schedule} />
-        {queries.profile.data?.hasHostRole && <MyEventsSection query={queries.myEvents} />}
-        <MyTrainingsSection query={queries.trainings} />
-        <UpcomingEventsSection query={queries.upcomingEvents} />
-        <DiscoveryCtas query={queries.nearbySummary} />
+        <RevealOnScroll delayMs={60}>
+          <NextActivityCard query={queries.nextActivity} />
+        </RevealOnScroll>
+        <RevealOnScroll delayMs={110}>
+          <SchedulePreview query={queries.schedule} />
+        </RevealOnScroll>
+        <RevealOnScroll delayMs={150}>
+          <UpcomingEventsSection query={queries.upcomingEvents} />
+        </RevealOnScroll>
+        <RevealOnScroll delayMs={180}>
+          <DiscoveryCtas query={queries.nearbySummary} />
+        </RevealOnScroll>
       </main>
     </div>
   )

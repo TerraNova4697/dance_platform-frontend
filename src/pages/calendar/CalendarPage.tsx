@@ -55,7 +55,7 @@ export function CalendarPage() {
           <div>
             <h1>Моё расписание</h1>
             <p className="calendar-subtitle">
-              Хронологический список ваших предстоящих мастер-классов и тренировок
+              Хронологический список ваших предстоящих мероприятий и мастер-классов
             </p>
           </div>
 
@@ -74,13 +74,6 @@ export function CalendarPage() {
             >
               Мастер-классы
             </button>
-            <button
-              type="button"
-              className={`filter-tab ${filter === 'training' ? 'active' : ''}`}
-              onClick={() => setFilter('training')}
-            >
-              Тренировки
-            </button>
           </div>
         </div>
 
@@ -90,13 +83,10 @@ export function CalendarPage() {
           <div className="calendar-empty-state">
             <span className="empty-icon">📅</span>
             <h3>Расписание пусто</h3>
-            <p>У вас пока нет запланированных тренировок или мастер-классов.</p>
+            <p>У вас пока нет запланированных мероприятий или мастер-классов.</p>
             <div className="empty-buttons">
               <Link to="/events" className="button primary">
-                Выбрать мастер-класс
-              </Link>
-              <Link to="/trainers" className="button secondary">
-                Найти тренировку
+                Выбрать событие
               </Link>
             </div>
           </div>

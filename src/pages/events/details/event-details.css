@@ -266,7 +266,7 @@
 }
 
 .registration-card .event-status { margin: 0; }
-.registration-card .button { width: 100%; border-radius: 12px; }
+.registration-card .button { width: 100%; border-radius: var(--radius-md, 14px); }
 .registration-card .button:disabled { cursor: not-allowed; opacity: .55; }
 
 .registration-price {

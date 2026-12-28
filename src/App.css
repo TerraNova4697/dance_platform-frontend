@@ -148,20 +148,39 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  border-radius: 12px;
-  font-size: 14px;
+  gap: 8px;
+  border-radius: var(--radius-md, 14px);
+  font-family: inherit;
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
-  transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease, background 150ms ease, border-color 150ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s ease, filter 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .primary-button {
+  position: relative;
+  overflow: hidden;
   margin-top: 2px;
-  border: 1px solid rgba(255, 248, 238, 0.35);
+  border: 1px solid rgba(255, 248, 238, 0.28);
   color: var(--text-on-gold, #16110C);
   background: var(--brand-accent-gradient);
   box-shadow: var(--shadow-btn-dark);
+}
+
+.primary-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.32) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.primary-button:hover:not(:disabled)::before {
+  transform: translateX(120%);
 }
 
 .primary-button:hover:not(:disabled) {
@@ -202,15 +221,15 @@
 .home-card { display: grid; gap: 18px; text-align: center; }
 
 .secondary-button {
-  padding: 0 20px;
-  border: 1px solid var(--border-strong, rgba(212, 175, 140, 0.38));
+  padding: 0 22px;
+  border: 1px solid var(--border-default, rgba(212, 175, 140, 0.16));
   color: var(--text-primary, #F7F3EE);
   background: rgba(255, 255, 255, 0.03);
-  box-shadow: var(--shadow-badge-tactile);
 }
 .secondary-button:hover:not(:disabled) {
-  border-color: var(--brand-accent, #D4AF8C);
+  border-color: var(--border-strong, rgba(212, 175, 140, 0.38));
   background: rgba(212, 175, 140, 0.10);
+  transform: translateY(-1px);
 }
 
 .ghost-button {
@@ -220,8 +239,8 @@
   justify-content: center;
   gap: 8px;
   padding: 0 16px;
-  border: 1px solid transparent;
-  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 140, 0.16);
+  border-radius: var(--radius-md, 14px);
   background: transparent;
   color: var(--text-secondary, #C4B9AC);
   font-weight: 500;
@@ -243,9 +262,9 @@
 .btn-sm,
 .small-btn {
   min-height: 36px !important;
-  padding: 0 14px !important;
-  font-size: 13px !important;
-  border-radius: 10px !important;
+  padding: 0 16px !important;
+  font-size: 13.5px !important;
+  border-radius: var(--radius-md, 14px) !important;
 }
 
 .ghost-button.danger-link:hover:not(:disabled),
