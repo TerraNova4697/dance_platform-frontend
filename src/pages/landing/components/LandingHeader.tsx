@@ -103,6 +103,15 @@ export function LandingHeader({ onOpenContact, onOpenVideo, variant = 'floating'
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [mobileMenuOpen])
+
   // Close dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -374,99 +383,99 @@ export function LandingHeader({ onOpenContact, onOpenVideo, variant = 'floating'
           </button>
         </div>
       </div>
+    </header>
 
-      {/* Mobile Drawer Navigation */}
-      {mobileMenuOpen && (
-        <div className="mobile-drawer-overlay" onClick={() => setMobileMenuOpen(false)}>
-          <div className="mobile-drawer-pane" onClick={(e) => e.stopPropagation()}>
-            <div className="mobile-drawer-header">
-              <BrandLogo size={24} showText={true} />
-              <button
-                type="button"
-                className="mobile-drawer-close"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Закрыть меню"
-              >
-                ✕
-              </button>
-            </div>
+    {/* Mobile Drawer Navigation (outside <header> so backdrop-filter never traps position: fixed) */}
+    {mobileMenuOpen && (
+      <div className="mobile-drawer-overlay" onClick={() => setMobileMenuOpen(false)}>
+        <div className="mobile-drawer-pane" onClick={(e) => e.stopPropagation()}>
+          <div className="mobile-drawer-header">
+            <BrandLogo size={24} showText={true} />
+            <button
+              type="button"
+              className="mobile-drawer-close"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Закрыть меню"
+            >
+              ✕
+            </button>
+          </div>
 
-            <div className="mobile-drawer-groups">
-              {menuGroups.map((group) => {
-                const isExpanded = mobileOpenGroup === group.id
-                return (
-                  <div key={group.id} className="mobile-group-item">
-                    <button
-                      type="button"
-                      className="mobile-group-trigger"
-                      onClick={() => setMobileOpenGroup(isExpanded ? null : group.id)}
+          <div className="mobile-drawer-groups">
+            {menuGroups.map((group) => {
+              const isExpanded = mobileOpenGroup === group.id
+              return (
+                <div key={group.id} className="mobile-group-item">
+                  <button
+                    type="button"
+                    className="mobile-group-trigger"
+                    onClick={() => setMobileOpenGroup(isExpanded ? null : group.id)}
+                  >
+                    <span>{group.label}</span>
+                    <svg
+                      className={`mobile-chevron ${isExpanded ? 'is-expanded' : ''}`}
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
                     >
-                      <span>{group.label}</span>
-                      <svg
-                        className={`mobile-chevron ${isExpanded ? 'is-expanded' : ''}`}
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                      >
-                        <polyline points="6 9 12 15 18 9" />
-                      </svg>
-                    </button>
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
 
-                    {isExpanded && (
-                      <div className="mobile-group-subitems">
-                        {group.items.map((item, idx) => (
-                          <button
-                            key={idx}
-                            type="button"
-                            className="mobile-subitem-link"
-                            onClick={(e) => handleItemClick(item, e)}
-                          >
-                            <span>{item.label}</span>
-                            {item.badge && <span className="dropdown-link-badge">{item.badge}</span>}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
+                  {isExpanded && (
+                    <div className="mobile-group-subitems">
+                      {group.items.map((item, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          className="mobile-subitem-link"
+                          onClick={(e) => handleItemClick(item, e)}
+                        >
+                          <span>{item.label}</span>
+                          {item.badge && <span className="dropdown-link-badge">{item.badge}</span>}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
 
-            <div className="mobile-drawer-footer">
-              {user ? (
+          <div className="mobile-drawer-footer">
+            {user ? (
+              <Link
+                to={routes.profile}
+                className="hero-cta-primary full-width"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <span>Перейти в кабинет</span>
+              </Link>
+            ) : (
+              <div className="mobile-auth-grid">
                 <Link
-                  to={routes.profile}
-                  className="hero-cta-primary full-width"
+                  to={routes.login}
+                  className="header-btn-login full-width text-center"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <span>Перейти в кабинет</span>
+                  <span>Войти</span>
                 </Link>
-              ) : (
-                <div className="mobile-auth-grid">
-                  <Link
-                    to={routes.login}
-                    className="header-btn-login full-width text-center"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <span>Войти</span>
-                  </Link>
-                  <Link
-                    to={routes.register}
-                    className="header-btn-register full-width text-center"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <span>Регистрация</span>
-                  </Link>
-                </div>
-              )}
-            </div>
+                <Link
+                  to={routes.register}
+                  className="header-btn-register full-width text-center"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <span>Регистрация</span>
+                </Link>
+              </div>
+            )}
           </div>
         </div>
-      )}
-    </header>
+      </div>
+    )}
 
     {!onOpenContact && (
       <OrganizerContactModal
