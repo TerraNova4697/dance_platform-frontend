@@ -2287,6 +2287,60 @@
   }
 }
 
+@media (max-width: 860px) {
+  .landing-header-inner {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .landing-brand-wrap .brand-logo-container {
+    gap: 8px !important;
+  }
+
+  .landing-brand-wrap img {
+    height: 26px !important;
+  }
+
+  .landing-brand-wrap .brand-logo-divider {
+    height: 18px !important;
+  }
+
+  .landing-brand-wrap .brand-logo-text {
+    font-size: 7.5px !important;
+  }
+
+  .landing-header-actions {
+    gap: 8px;
+  }
+
+  .header-icon-action,
+  .mobile-burger-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 520px) {
+  .landing-brand-wrap .brand-logo-divider,
+  .landing-brand-wrap .brand-logo-text {
+    display: none !important;
+  }
+
+  .header-lang-badge {
+    display: none;
+  }
+
+  .header-guest-actions .header-btn-login {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    border-radius: 10px;
+  }
+
+  .header-user-actions .header-btn-text {
+    display: none;
+  }
+}
+
 @media (max-width: 900px) {
   .mission-cards-grid {
     grid-template-columns: 1fr;

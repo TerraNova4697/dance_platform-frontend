@@ -342,10 +342,10 @@ export function LandingHeader({ onOpenContact, onOpenVideo, variant = 'floating'
             </div>
           ) : (
             <div className="header-guest-actions">
-              <BrandButton to={routes.login} variant="secondary" size="sm">
+              <BrandButton to={routes.login} variant="secondary" size="sm" className="header-btn-login">
                 <span>Войти</span>
               </BrandButton>
-              <BrandButton to={routes.register} variant="primary" size="sm">
+              <BrandButton to={routes.register} variant="primary" size="sm" className="header-btn-register">
                 <span>Регистрация</span>
               </BrandButton>
             </div>
