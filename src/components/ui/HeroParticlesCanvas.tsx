@@ -24,19 +24,22 @@ export function HeroParticlesCanvas() {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
+    const isCoarsePointer = window.matchMedia('(hover: none) and (pointer: coarse)').matches
     let animationId = 0
+    let isVisible = true
     let width = 0
     let height = 0
     let mouseX = 0.5
     let mouseY = 0.5
-    const PARTICLE_COUNT = 42
     const particles: Particle[] = []
+
+    const getParticleCount = () => (window.innerWidth < 860 ? 18 : 42)
 
     const resize = () => {
       const parent = canvas.parentElement
       width = parent ? parent.clientWidth : window.innerWidth
       height = parent ? parent.clientHeight : window.innerHeight
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = window.innerWidth < 860 ? 1 : Math.min(window.devicePixelRatio || 1, 2)
       canvas.width = width * dpr
       canvas.height = height * dpr
       canvas.style.width = `${width}px`
@@ -46,7 +49,8 @@ export function HeroParticlesCanvas() {
 
     const initParticles = () => {
       particles.length = 0
-      for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const count = getParticleCount()
+      for (let i = 0; i < count; i++) {
         particles.push({
           x: Math.random() * width,
           y: Math.random() * height,
@@ -69,11 +73,13 @@ export function HeroParticlesCanvas() {
     resize()
     initParticles()
     window.addEventListener('resize', resize)
-    window.addEventListener('mousemove', handleMouseMove, { passive: true })
+    if (!isCoarsePointer) {
+      window.addEventListener('mousemove', handleMouseMove, { passive: true })
+    }
 
     const tick = () => {
-      if (document.hidden) {
-        animationId = requestAnimationFrame(tick)
+      animationId = 0
+      if (!isVisible || document.hidden) {
         return
       }
       ctx.clearRect(0, 0, width, height)
@@ -103,12 +109,41 @@ export function HeroParticlesCanvas() {
       animationId = requestAnimationFrame(tick)
     }
 
-    animationId = requestAnimationFrame(tick)
+    const start = () => {
+      if (!animationId && isVisible && !document.hidden) {
+        animationId = requestAnimationFrame(tick)
+      }
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = Boolean(entry?.isIntersecting)
+        if (isVisible) {
+          start()
+        } else if (animationId) {
+          cancelAnimationFrame(animationId)
+          animationId = 0
+        }
+      },
+      { threshold: 0.01 }
+    )
+    observer.observe(canvas)
+
+    const handleVisibility = () => {
+      if (!document.hidden) start()
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
+
+    start()
 
     return () => {
-      cancelAnimationFrame(animationId)
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', handleVisibility)
+      if (animationId) cancelAnimationFrame(animationId)
       window.removeEventListener('resize', resize)
-      window.removeEventListener('mousemove', handleMouseMove)
+      if (!isCoarsePointer) {
+        window.removeEventListener('mousemove', handleMouseMove)
+      }
     }
   }, [])
 

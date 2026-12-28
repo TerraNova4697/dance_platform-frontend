@@ -101,6 +101,12 @@ body {
   color: var(--text-primary);
 }
 
+@media (max-width: 860px), (hover: none) and (pointer: coarse) {
+  body {
+    background-attachment: scroll;
+  }
+}
+
 button, input, select, textarea {
   font: inherit;
 }

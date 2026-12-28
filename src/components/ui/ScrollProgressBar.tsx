@@ -1,31 +1,40 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 export function ScrollProgressBar() {
-  const [progress, setProgress] = useState(0)
+  const barRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
+    let rafId = 0
+
     const update = () => {
+      rafId = 0
+      const bar = barRef.current
+      if (!bar) return
       const scrollTop = window.scrollY
       const docHeight = document.documentElement.scrollHeight - window.innerHeight
-      if (docHeight <= 0) {
-        setProgress(0)
-        return
+      const ratio = docHeight <= 0 ? 0 : Math.min(1, Math.max(0, scrollTop / docHeight))
+      bar.style.transform = `scaleX(${ratio})`
+    }
+
+    const scheduleUpdate = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(update)
       }
-      setProgress(Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)))
     }
 
     update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update, { passive: true })
+    window.addEventListener('scroll', scheduleUpdate, { passive: true })
+    window.addEventListener('resize', scheduleUpdate, { passive: true })
     return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
+      if (rafId) cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', scheduleUpdate)
+      window.removeEventListener('resize', scheduleUpdate)
     }
   }, [])
 
   return (
     <div className="ods-scroll-progress" aria-hidden="true">
-      <div className="ods-scroll-progress-bar" style={{ width: `${progress}%` }} />
+      <div ref={barRef} className="ods-scroll-progress-bar" />
     </div>
   )
 }

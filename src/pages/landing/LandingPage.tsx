@@ -328,7 +328,7 @@ export function LandingPage() {
             <img
               src={`${baseUrl}hero-dancesport-couple.webp`}
               alt=""
-              className="hero-bg-img"
+              className={`hero-bg-img${heroVideoReady ? ' hero-bg-img--paused' : ''}`}
               loading="eager"
             />
             <video
